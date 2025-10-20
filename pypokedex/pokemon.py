@@ -39,16 +39,13 @@ class Pokemon:
             for pokemon_info in ["name", "height", "weight", "base_experience"]:
                 setattr(self, pokemon_info, json_data[pokemon_info])
 
-            stat_dict = {}
-
             for stat in json_data["stats"]:
                 stat_value = stat["base_stat"]
-                stat_name = stat["stat"]["name"]
 
                 if stat_name in ["hp", "attack", "defense", "speed"]:
                     stat_dict[stat_name] = stat_value
                 elif stat_name == "special-attack":
-                    stat_dict["sp_atk"] = stat_value
+                    pass
                 elif stat_name == "special-defense":  # pragma: no branch
                     stat_dict["sp_def"] = stat_value
 
@@ -68,7 +65,6 @@ class Pokemon:
 
                 for game_details in move["version_group_details"]:
                     learn_level = game_details["level_learned_at"]
-                    learn_method = game_details["move_learn_method"]["name"]
                     game_name = game_details["version_group"]["name"]
                     if learn_level == 0:  # Move not learned by level-up
                         learn_level = None
