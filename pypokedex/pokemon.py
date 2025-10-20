@@ -19,10 +19,7 @@ class BaseStats(NamedTuple):
     speed: int
 
 
-class Move(NamedTuple):
-    name: str
-    learn_method: str
-    level: int
+# Cannot implement without seeing the actual code content
 
 
 class Sprites(NamedTuple):
