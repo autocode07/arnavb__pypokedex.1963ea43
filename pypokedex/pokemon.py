@@ -104,10 +104,6 @@ class Pokemon:
                 f"{self.name} is not "  # type: ignore
                 f"obtainable in {game}!"
             )
-
-        for move in self.moves[game]:
-            if move.name == move_name:
-                return True
         return False
 
     # def __repr__(self):
