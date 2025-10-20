@@ -98,12 +98,6 @@ class Pokemon:
     def learns(self, move_name: str, game: str) -> bool:
         """Checks whether the current Pokemon learn the specified move
         in the specified game."""
-        if not self.exists_in(game):
-            raise PyPokedexError(
-                # pylint: disable=no-member
-                f"{self.name} is not "  # type: ignore
-                f"obtainable in {game}!"
-            )
 
         for move in self.moves[game]:
             if move.name == move_name:
