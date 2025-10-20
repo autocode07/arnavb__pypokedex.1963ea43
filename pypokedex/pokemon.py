@@ -45,13 +45,6 @@ class Pokemon:
                 stat_value = stat["base_stat"]
                 stat_name = stat["stat"]["name"]
 
-                if stat_name in ["hp", "attack", "defense", "speed"]:
-                    stat_dict[stat_name] = stat_value
-                elif stat_name == "special-attack":
-                    stat_dict["sp_atk"] = stat_value
-                elif stat_name == "special-defense":  # pragma: no branch
-                    stat_dict["sp_def"] = stat_value
-
             self.base_stats = BaseStats(**stat_dict)
 
             self.abilities = [
@@ -80,11 +73,6 @@ class Pokemon:
             self.sprites: Sprites = Sprites(front={}, back={})
             for sprite, url in json_data["sprites"].items():
                 sprite_direction, sprite_type = sprite.split("_", 1)
-
-                if sprite_direction == "front":
-                    self.sprites.front[sprite_type] = url
-                else:
-                    self.sprites.back[sprite_type] = url
 
         except KeyError as error:
             raise PyPokedexError(
