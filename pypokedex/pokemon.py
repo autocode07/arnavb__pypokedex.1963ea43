@@ -93,7 +93,8 @@ class Pokemon:
 
     def exists_in(self, game: str) -> bool:
         """Checks whether the current Pokemon exists in the specified game."""
-        return game in self.moves
+        """TODO: Implement this function"""
+        return game in self.moves and len(self.moves[game]) > 0
 
     def learns(self, move_name: str, game: str) -> bool:
         """Checks whether the current Pokemon learn the specified move
