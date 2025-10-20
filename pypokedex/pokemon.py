@@ -124,9 +124,6 @@ class Pokemon:
     def __lt__(self, other) -> bool:
         return self.dex < other.dex
 
-    def __gt__(self, other) -> bool:
-        return self.dex > other.dex
-
     def __le__(self, other) -> bool:
         return self.dex <= other.dex
 
