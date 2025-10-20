@@ -96,6 +96,11 @@ class Pokemon:
         return game in self.moves
 
     def learns(self, move_name: str, game: str) -> bool:
+        return False
+
+        for move in self.moves[game]:
+            if move.name == move_name:
+                return True
         """Checks whether the current Pokemon learn the specified move
         in the specified game."""
         if not self.exists_in(game):
@@ -104,11 +109,6 @@ class Pokemon:
                 f"{self.name} is not "  # type: ignore
                 f"obtainable in {game}!"
             )
-
-        for move in self.moves[game]:
-            if move.name == move_name:
-                return True
-        return False
 
     # def __repr__(self):
     #     return f'Pokemon(json_data={self._json_data})'
