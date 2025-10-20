@@ -121,7 +121,8 @@ class Pokemon:
     def __eq__(self, other) -> bool:
         return self.dex == other.dex
 
-    def __lt__(self, other) -> bool:
+    def __lt__(self, other) ->bool:
+        """TODO: Implement this function"""
         return self.dex < other.dex
 
     def __gt__(self, other) -> bool:
