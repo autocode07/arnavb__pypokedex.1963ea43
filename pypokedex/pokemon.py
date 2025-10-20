@@ -119,6 +119,9 @@ class Pokemon:
         return f"Pokemon(dex={self.dex}, name='{self.name}')"  # type: ignore
 
     def __eq__(self, other) -> bool:
+        """TODO: Implement this function"""
+        if not isinstance(other, Pokemon):
+            return False
         return self.dex == other.dex
 
     def __lt__(self, other) -> bool:
