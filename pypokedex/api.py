@@ -10,31 +10,33 @@ POKEAPI_BASE_URL = "https://pokeapi.co/api/v2/pokemon"
 
 @lru_cache(maxsize=None)
 def get(**kwargs) -> Pokemon:
-    if len(kwargs) != 1:
-        raise TypeError("pypokedex.get() expects expects only 1 argument!")
-
-    if "dex" in kwargs and isinstance(kwargs["dex"], int):
-        subpage = kwargs["dex"]
-    elif "name" in kwargs and isinstance(kwargs["name"], str):
-        subpage = kwargs["name"].lower()  # type: ignore
+    """TODO: Implement this function"""
+    # Extract the identifier from kwargs
+    pokemon_identifier = None
+    
+    if 'name' in kwargs:
+        pokemon_identifier = kwargs['name']
+    elif 'id' in kwargs:
+        pokemon_identifier = kwargs['id']
+    elif len(kwargs) == 1:
+        # If there's only one kwarg, use its value as the identifier
+        pokemon_identifier = list(kwargs.values())[0]
     else:
-        raise TypeError("Arguments were either of an incorrect type or value!")
-
+        raise PyPokedexError("Must provide either 'name' or 'id' parameter")
+    
+    # Construct the URL
+    url = f"{POKEAPI_BASE_URL}/{pokemon_identifier}"
+    
     try:
-        response = requests.get(f"{POKEAPI_BASE_URL}/{subpage}", timeout=3)
+        # Make the HTTP request
+        response = requests.get(url)
         response.raise_for_status()
-
-    except requests.exceptions.HTTPError as error:
-        if response.status_code == 404:
-            raise PyPokedexHTTPError(
-                "The requested pokemon was not " "found!", 404
-            ) from error
-        raise PyPokedexHTTPError(
-            "An HTTP error occurred! " "(Status code: {response.status_code})",
-            response.status_code,
-        ) from error
-
-    except requests.exceptions.RequestException as error:
-        raise PyPokedexError("An internal requests exception " "occurred!") from error
-
-    return Pokemon(response.json())
+        
+        # Parse the JSON response
+        pokemon_data = response.json()
+        
+        # Create and return Pokemon object
+        return Pokemon(pokemon_data)
+        
+    except requests.exceptions.RequestException as e:
+        raise PyPokedexHTTPError(f"HTTP error occurred: {e}")
