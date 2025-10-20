@@ -21,7 +21,6 @@ def get(**kwargs) -> Pokemon:
         raise TypeError("Arguments were either of an incorrect type or value!")
 
     try:
-        response = requests.get(f"{POKEAPI_BASE_URL}/{subpage}", timeout=3)
         response.raise_for_status()
 
     except requests.exceptions.HTTPError as error:
